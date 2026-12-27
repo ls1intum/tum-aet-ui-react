@@ -2,7 +2,7 @@
 
 All notable changes to `@tumaet/ui-react`. The version numbers are independent of `@tumaet/ui-angular`.
 
-## Unreleased
+## 0.3.0 (2026-12-27)
 
 - Add Toast: `createToastManager()` and `Toaster` report the result of an action from anywhere in the application, with severities, a limit and a timeout that pauses on hover and focus.
 - Add Avatar: picture of a person with coloured initials until it is loaded, and a placeholder icon when nothing is known.
