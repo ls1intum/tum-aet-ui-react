@@ -1,0 +1,198 @@
+.tumaet-ui-drawer-portal {
+  position: relative;
+  z-index: 1100;
+}
+
+.tumaet-ui-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--tumaet-ui-backdrop-background);
+  transition: opacity 0.25s ease;
+}
+
+.tumaet-ui-drawer-backdrop[data-starting-style],
+.tumaet-ui-drawer-backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.tumaet-ui-drawer-viewport {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tumaet-ui-drawer {
+  pointer-events: auto;
+
+  position: absolute;
+  /* stylelint-disable-next-line custom-property-pattern -- Base UI measures the swipe. */
+  transform: translate(var(--drawer-swipe-movement-x, 0), var(--drawer-swipe-movement-y, 0));
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+  border: 0 solid var(--tumaet-ui-border-color);
+
+  font-family: var(--tumaet-ui-font-family);
+  font-size: var(--tumaet-ui-font-size-base);
+  line-height: var(--tumaet-ui-line-height-base);
+  color: var(--tumaet-ui-text-color);
+
+  background: var(--tumaet-ui-overlay-background);
+  box-shadow: var(--tumaet-ui-shadow-xl);
+
+  transition: transform 0.25s ease;
+}
+
+/* The edges are physical, like the swipe that dismisses the drawer. */
+.tumaet-ui-drawer[data-swipe-direction='left'],
+.tumaet-ui-drawer[data-swipe-direction='right'] {
+  inset-block: 0;
+  width: min(20rem, 85dvw);
+}
+
+.tumaet-ui-drawer[data-swipe-direction='left'] {
+  left: 0;
+  border-right-width: 1px;
+}
+
+.tumaet-ui-drawer[data-swipe-direction='right'] {
+  right: 0;
+  border-left-width: 1px;
+}
+
+.tumaet-ui-drawer[data-swipe-direction='up'],
+.tumaet-ui-drawer[data-swipe-direction='down'] {
+  inset-inline: 0;
+  max-height: 85dvh;
+}
+
+.tumaet-ui-drawer[data-swipe-direction='up'] {
+  inset-block-start: 0;
+  border-block-end-width: 1px;
+  border-end-start-radius: var(--tumaet-ui-radius-xl);
+  border-end-end-radius: var(--tumaet-ui-radius-xl);
+}
+
+.tumaet-ui-drawer[data-swipe-direction='down'] {
+  inset-block-end: 0;
+  padding-block-end: env(safe-area-inset-bottom);
+  border-block-start-width: 1px;
+  border-start-start-radius: var(--tumaet-ui-radius-xl);
+  border-start-end-radius: var(--tumaet-ui-radius-xl);
+}
+
+.tumaet-ui-drawer[data-swiping] {
+  transition: none;
+}
+
+.tumaet-ui-drawer[data-swipe-direction='left']:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(-100%);
+}
+
+.tumaet-ui-drawer[data-swipe-direction='right']:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(100%);
+}
+
+.tumaet-ui-drawer[data-swipe-direction='up']:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(-100%);
+}
+
+.tumaet-ui-drawer[data-swipe-direction='down']:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(100%);
+}
+
+.tumaet-ui-drawer-layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tumaet-ui-drawer-header {
+  display: flex;
+  flex-shrink: 0;
+  gap: calc(var(--tumaet-ui-spacing) * 2);
+  align-items: center;
+  justify-content: space-between;
+
+  padding: calc(var(--tumaet-ui-spacing) * 4);
+}
+
+.tumaet-ui-drawer-title {
+  font-size: var(--tumaet-ui-font-size-lg);
+  font-weight: 600;
+  line-height: var(--tumaet-ui-line-height-lg);
+}
+
+.tumaet-ui-drawer-title,
+.tumaet-ui-drawer-description {
+  margin: 0;
+}
+
+.tumaet-ui-drawer-content {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding: 0 calc(var(--tumaet-ui-spacing) * 4) calc(var(--tumaet-ui-spacing) * 4);
+}
+
+.tumaet-ui-drawer-footer {
+  display: flex;
+  flex-shrink: 0;
+  gap: calc(var(--tumaet-ui-spacing) * 2);
+  justify-content: flex-end;
+
+  padding: calc(var(--tumaet-ui-spacing) * 3) calc(var(--tumaet-ui-spacing) * 4) calc(var(--tumaet-ui-spacing) * 4);
+}
+
+.tumaet-ui-drawer-close[data-icon-only] {
+  cursor: pointer;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: calc(var(--tumaet-ui-spacing) * 8);
+  height: calc(var(--tumaet-ui-spacing) * 8);
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+
+  font: inherit;
+  color: var(--tumaet-ui-muted-color);
+
+  appearance: none;
+  background: transparent;
+
+  transition: background-color 0.15s ease;
+}
+
+.tumaet-ui-drawer-close[data-icon-only]:hover {
+  background: var(--tumaet-ui-hover-background);
+}
+
+.tumaet-ui-drawer-title:focus-visible,
+.tumaet-ui-drawer-trigger:focus-visible,
+.tumaet-ui-drawer-close:focus-visible {
+  outline: 2px solid var(--tumaet-ui-focus-color);
+  outline-offset: 2px;
+}
+
+/* The panel touches the window edges, so an outside outline would be cut off. */
+.tumaet-ui-drawer:focus-visible {
+  outline: 2px solid var(--tumaet-ui-focus-color);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tumaet-ui-drawer,
+  .tumaet-ui-drawer-backdrop,
+  .tumaet-ui-drawer-close[data-icon-only] {
+    transition: none;
+  }
+}

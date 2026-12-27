@@ -1,0 +1,85 @@
+.tumaet-ui-avatar {
+  --_tone: var(--tumaet-ui-muted-color);
+  --_size: calc(var(--tumaet-ui-spacing) * 9);
+
+  overflow: hidden;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  border-radius: 9999px;
+
+  font-family: var(--tumaet-ui-font-family);
+  font-size: calc(var(--_size) * 0.4);
+  font-weight: 600;
+  line-height: 1;
+  color: color-mix(in srgb, var(--_tone) 25%, var(--tumaet-ui-text-color));
+  vertical-align: middle;
+  user-select: none;
+
+  background: color-mix(in srgb, var(--_tone) 20%, var(--tumaet-ui-content-background));
+}
+
+.tumaet-ui-avatar[data-size='small'] {
+  --_size: calc(var(--tumaet-ui-spacing) * 6.5);
+}
+
+.tumaet-ui-avatar[data-size='large'] {
+  --_size: calc(var(--tumaet-ui-spacing) * 12);
+}
+
+.tumaet-ui-avatar[data-size='xlarge'] {
+  --_size: calc(var(--tumaet-ui-spacing) * 21);
+}
+
+.tumaet-ui-avatar[data-tone='1'] {
+  --_tone: var(--tumaet-ui-primary-color);
+}
+
+.tumaet-ui-avatar[data-tone='2'] {
+  --_tone: color-mix(in srgb, var(--tumaet-ui-primary-color), var(--tumaet-ui-state-danger));
+}
+
+.tumaet-ui-avatar[data-tone='3'] {
+  --_tone: var(--tumaet-ui-state-danger);
+}
+
+.tumaet-ui-avatar[data-tone='4'] {
+  --_tone: color-mix(in srgb, var(--tumaet-ui-state-danger), var(--tumaet-ui-state-warning));
+}
+
+.tumaet-ui-avatar[data-tone='5'] {
+  --_tone: var(--tumaet-ui-state-warning);
+}
+
+.tumaet-ui-avatar[data-tone='6'] {
+  --_tone: color-mix(in srgb, var(--tumaet-ui-state-warning), var(--tumaet-ui-state-success));
+}
+
+.tumaet-ui-avatar[data-tone='7'] {
+  --_tone: var(--tumaet-ui-state-success);
+}
+
+.tumaet-ui-avatar[data-tone='8'] {
+  --_tone: var(--tumaet-ui-state-info);
+}
+
+.tumaet-ui-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tumaet-ui-avatar-fallback {
+  display: inline-flex;
+}
+
+@media (forced-colors: active) {
+  .tumaet-ui-avatar {
+    border: 1px solid CanvasText;
+  }
+}

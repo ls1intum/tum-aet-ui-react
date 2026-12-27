@@ -4,6 +4,11 @@ All notable changes to `@tumaet/ui-react`. The version numbers are independent o
 
 ## Unreleased
 
+- Add Toast: `createToastManager()` and `Toaster` report the result of an action from anywhere in the application, with severities, a limit and a timeout that pauses on hover and focus.
+- Add Avatar: picture of a person with coloured initials until it is loaded, and a placeholder icon when nothing is known.
+- Add Drawer: modal panel at an edge of the window that can be swiped away, for navigation and filters on small screens.
+- Add Slider for a number or a range, with a name for every thumb and `formatValue` for assistive technology.
+- Add Skeleton: placeholder for content that is still loading.
 - DatePicker accepts `dateFormat="YYYY-MM-DD"` to show and parse ISO dates. The default stays `DD.MM.YYYY`. `parseDatePickerText` and `formatDatePickerText` take the format as their last argument.
 
 ## 0.2.0 (2026-11-09)

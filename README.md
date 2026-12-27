@@ -35,9 +35,9 @@ Set `data-theme="dark"` or `.dark` on `<html>` for the dark theme; `.light` or `
 
 ## Components
 
-- **Actions and overlays:** Button, ButtonGroup, Menu, Dialog, ConfirmDialog (`useConfirm`), Popover and Tooltip.
-- **Forms:** Input, Textarea, Field, FormField, IconField, InputGroup, InputNumber, SearchField, Checkbox, RadioButton, RadioGroup, ToggleSwitch, SelectButton, Select, Combobox, DatePicker and Calendar.
-- **Data and feedback:** DataTable, Table, SortableColumnHeader, Paginator, List, Tag, Chip, Message, ProgressBar, ProgressSpinner and EmptyState.
+- **Actions and overlays:** Button, ButtonGroup, Menu, Dialog, ConfirmDialog (`useConfirm`), Drawer, Popover and Tooltip.
+- **Forms:** Input, Textarea, Field, FormField, IconField, InputGroup, InputNumber, Slider, SearchField, Checkbox, RadioButton, RadioGroup, ToggleSwitch, SelectButton, Select, Combobox, DatePicker and Calendar.
+- **Data and feedback:** DataTable, Table, SortableColumnHeader, Paginator, List, Tag, Chip, Avatar, Message, ProgressBar, ProgressSpinner, Skeleton, Toast and EmptyState.
 - **Layout:** Card, Panel, Splitter and Tabs.
 
 Compound widgets expose flat parts such as `DialogTrigger`, `DialogPortal` and `DialogPopup`. `DirectionProvider` supplies direction context; set the matching HTML `dir` for CSS and portal inheritance.

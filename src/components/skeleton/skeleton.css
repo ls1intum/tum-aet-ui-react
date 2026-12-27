@@ -1,0 +1,33 @@
+.tumaet-ui-skeleton {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--tumaet-ui-spacing) * 4);
+  border-radius: var(--tumaet-ui-radius-md);
+
+  background: var(--tumaet-ui-border-color);
+
+  animation: tumaet-ui-skeleton-pulse 1.5s ease-in-out infinite alternate;
+}
+
+.tumaet-ui-skeleton[data-shape='circle'] {
+  flex-shrink: 0;
+  border-radius: 9999px;
+}
+
+@keyframes tumaet-ui-skeleton-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tumaet-ui-skeleton {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tumaet-ui-skeleton {
+    border: 1px solid GrayText;
+  }
+}
