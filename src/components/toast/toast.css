@@ -1,0 +1,161 @@
+.tumaet-ui-toaster {
+  pointer-events: none;
+
+  position: fixed;
+
+  /* Above dialogs and drawers, whose actions report their result here. */
+  z-index: 1200;
+  inset-block-start: calc(var(--tumaet-ui-spacing) * 4);
+  inset-inline-end: calc(var(--tumaet-ui-spacing) * 4);
+
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tumaet-ui-spacing) * 2);
+
+  width: min(24rem, calc(100dvw - var(--tumaet-ui-spacing) * 8));
+}
+
+.tumaet-ui-toaster:focus-visible {
+  outline: 2px solid var(--tumaet-ui-focus-color);
+  outline-offset: 2px;
+}
+
+.tumaet-ui-toast {
+  --_state: var(--tumaet-ui-state-info);
+  --_icon: var(--tumaet-ui-state-info-foreground);
+
+  pointer-events: auto;
+
+  /* stylelint-disable-next-line custom-property-pattern -- Base UI measures the swipe. */
+  transform: translate(var(--toast-swipe-movement-x, 0), var(--toast-swipe-movement-y, 0));
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--_state) 40%, var(--tumaet-ui-content-background));
+  border-radius: var(--tumaet-ui-radius-md);
+
+  font-family: var(--tumaet-ui-font-family);
+  font-size: var(--tumaet-ui-font-size-sm);
+  line-height: var(--tumaet-ui-line-height-sm);
+  color: var(--tumaet-ui-text-color);
+
+  background: color-mix(in srgb, var(--_state) 10%, var(--tumaet-ui-overlay-background));
+  box-shadow: var(--tumaet-ui-shadow-lg);
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.tumaet-ui-toast[data-severity='success'] {
+  --_state: var(--tumaet-ui-state-success);
+  --_icon: var(--tumaet-ui-state-success-foreground);
+}
+
+.tumaet-ui-toast[data-severity='warn'] {
+  --_state: var(--tumaet-ui-state-warning);
+  --_icon: var(--tumaet-ui-state-warning-foreground);
+}
+
+.tumaet-ui-toast[data-severity='error'] {
+  --_state: var(--tumaet-ui-state-danger);
+  --_icon: var(--tumaet-ui-state-danger-foreground);
+}
+
+.tumaet-ui-toast[data-swiping] {
+  transition: none;
+}
+
+.tumaet-ui-toast[data-starting-style],
+.tumaet-ui-toast[data-ending-style] {
+  transform: translateY(calc(var(--tumaet-ui-spacing) * -2));
+  opacity: 0;
+}
+
+.tumaet-ui-toast[data-ending-style][data-swipe-direction='right'] {
+  transform: translateX(100%);
+}
+
+.tumaet-ui-toast[data-limited] {
+  display: none;
+}
+
+.tumaet-ui-toast:focus-visible {
+  outline: 2px solid var(--tumaet-ui-focus-color);
+  outline-offset: 2px;
+}
+
+.tumaet-ui-toast-content {
+  display: flex;
+  gap: calc(var(--tumaet-ui-spacing) * 2.5);
+  align-items: flex-start;
+  padding: calc(var(--tumaet-ui-spacing) * 3);
+}
+
+.tumaet-ui-toast-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  height: calc(var(--tumaet-ui-spacing) * 5);
+
+  font-size: var(--tumaet-ui-font-size-base);
+  color: var(--_icon);
+}
+
+.tumaet-ui-toast-text {
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 0;
+}
+
+.tumaet-ui-toast-title,
+.tumaet-ui-toast-description {
+  margin: 0;
+}
+
+.tumaet-ui-toast-title {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.tumaet-ui-toast-close {
+  cursor: pointer;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: calc(var(--tumaet-ui-spacing) * 7);
+  height: calc(var(--tumaet-ui-spacing) * 7);
+  margin: calc(var(--tumaet-ui-spacing) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+
+  font: inherit;
+  color: inherit;
+
+  appearance: none;
+  background: transparent;
+
+  transition: background-color 0.15s ease;
+}
+
+.tumaet-ui-toast-close:hover {
+  background: color-mix(in srgb, currentcolor 12%, transparent);
+}
+
+.tumaet-ui-toast-close:focus-visible {
+  outline: 2px solid var(--tumaet-ui-focus-color);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tumaet-ui-toast,
+  .tumaet-ui-toast-close {
+    transition: none;
+  }
+}

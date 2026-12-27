@@ -2,6 +2,10 @@
 
 All notable changes to `@tumaet/ui-react`. The version numbers are independent of `@tumaet/ui-angular`.
 
+## Unreleased
+
+- Add Toast: `createToastManager()` and `Toaster` report the result of an action from anywhere in the application, with severities, a limit and a timeout that pauses on hover and focus.
+
 ## 0.2.0 (2026-11-09)
 
 - Splitter follows physical pointer/arrow movement in both text directions, restores persisted sizes without hydration mismatches, and keeps caller refs stable during resizing.

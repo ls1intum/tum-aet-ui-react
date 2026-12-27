@@ -28,6 +28,7 @@ export * from './components/splitter';
 export * from './components/table';
 export * from './components/tabs';
 export * from './components/tag';
+export * from './components/toast';
 export * from './components/toggle-switch';
 export * from './components/tooltip';
 export { DirectionProvider, type DirectionProviderProps } from '@base-ui/react/direction-provider';
