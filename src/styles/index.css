@@ -3,6 +3,7 @@
 
 @import url('./themes.css') layer(tumaet-ui.tokens);
 @import url('./base.css') layer(tumaet-ui.base);
+@import url('../components/avatar/avatar.css') layer(tumaet-ui.components);
 @import url('../components/button/button.css') layer(tumaet-ui.components);
 @import url('../components/card/card.css') layer(tumaet-ui.components);
 @import url('../components/checkbox/checkbox.css') layer(tumaet-ui.components);
