@@ -32,6 +32,7 @@
 @import url('../components/select/listbox.css') layer(tumaet-ui.components);
 @import url('../components/select/select.css') layer(tumaet-ui.components);
 @import url('../components/select-button/select-button.css') layer(tumaet-ui.components);
+@import url('../components/skeleton/skeleton.css') layer(tumaet-ui.components);
 @import url('../components/slider/slider.css') layer(tumaet-ui.components);
 @import url('../components/splitter/splitter.css') layer(tumaet-ui.components);
 @import url('../components/table/table.css') layer(tumaet-ui.components);

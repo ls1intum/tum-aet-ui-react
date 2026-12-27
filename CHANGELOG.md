@@ -8,6 +8,7 @@ All notable changes to `@tumaet/ui-react`. The version numbers are independent o
 - Add Avatar: picture of a person with coloured initials until it is loaded, and a placeholder icon when nothing is known.
 - Add Drawer: modal panel at an edge of the window that can be swiped away, for navigation and filters on small screens.
 - Add Slider for a number or a range, with a name for every thumb and `formatValue` for assistive technology.
+- Add Skeleton: placeholder for content that is still loading.
 
 ## 0.2.0 (2026-11-09)
 
