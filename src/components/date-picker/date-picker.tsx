@@ -181,7 +181,7 @@ export function DatePicker({
   let mode: 'date' | 'time' | 'datetime' = 'datetime';
   if (dateOnly) mode = 'date';
   else if (timeOnly) mode = 'time';
-  // The translated hints describe the default format. ISO is written the same way in every language.
+  // The translated hints describe the default format and there is no key for ISO; `placeholder` replaces the hint.
   const isoHint = { date: 'YYYY-MM-DD', time: undefined, datetime: 'YYYY-MM-DD HH:mm' }[mode];
   const translatedHint = translate(
     {
