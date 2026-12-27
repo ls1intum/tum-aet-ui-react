@@ -1,11 +1,20 @@
 /**
  * Date logic of the date picker. Everything works on local time, like the Angular version: a value is a `Date`, the text format
- * is fixed (`DD.MM.YYYY HH:mm`, `DD.MM.YYYY` or `HH:mm`) and a time on its own is placed on a date.
+ * is one of two date formats, optionally followed by `HH:mm`, or `HH:mm` alone, and a time on its own is placed on a date.
  */
 
-export const DISPLAY_REGEX = /^\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}$/;
+/** Order and separators of the date part, both when shown and when typed. */
+export type DatePickerDateFormat = 'DD.MM.YYYY' | 'YYYY-MM-DD';
+
 export const TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
-export const DATE_REGEX = /^\d{2}\.\d{2}\.\d{4}$/;
+const DATE_REGEX: Record<DatePickerDateFormat, RegExp> = {
+  'DD.MM.YYYY': /^\d{2}\.\d{2}\.\d{4}$/,
+  'YYYY-MM-DD': /^\d{4}-\d{2}-\d{2}$/,
+};
+const DISPLAY_REGEX: Record<DatePickerDateFormat, RegExp> = {
+  'DD.MM.YYYY': /^\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}$/,
+  'YYYY-MM-DD': /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/,
+};
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -96,9 +105,14 @@ export function normalizeDisplayText(text: string): string {
 }
 
 /** Whether `text`, already normalized, is shaped like a complete entry for that format. */
-export function matchesDisplayFormat(text: string, timeOnly: boolean, dateOnly = false): boolean {
-  if (dateOnly) return DATE_REGEX.test(text);
-  return timeOnly ? TIME_REGEX.test(text) : DISPLAY_REGEX.test(text);
+export function matchesDisplayFormat(
+  text: string,
+  timeOnly: boolean,
+  dateOnly = false,
+  dateFormat: DatePickerDateFormat = 'DD.MM.YYYY',
+): boolean {
+  if (dateOnly) return DATE_REGEX[dateFormat].test(text);
+  return timeOnly ? TIME_REGEX.test(text) : DISPLAY_REGEX[dateFormat].test(text);
 }
 
 /**
@@ -106,9 +120,15 @@ export function matchesDisplayFormat(text: string, timeOnly: boolean, dateOnly =
  * exist (the hour skipped when the clocks go forward) give `undefined`. A time on its own is placed on `onDate`, the value already
  * held or today, which keeps the date stable while only the time is edited. A date on its own is returned at the start of the day.
  */
-export function parseDisplay(text: string, timeOnly = false, onDate?: Date | null, dateOnly = false): Date | undefined {
+export function parseDisplay(
+  text: string,
+  timeOnly = false,
+  onDate?: Date | null,
+  dateOnly = false,
+  dateFormat: DatePickerDateFormat = 'DD.MM.YYYY',
+): Date | undefined {
   const normalized = normalizeDisplayText(text);
-  if (normalized === '' || !matchesDisplayFormat(normalized, timeOnly, dateOnly)) return undefined;
+  if (normalized === '' || !matchesDisplayFormat(normalized, timeOnly, dateOnly, dateFormat)) return undefined;
 
   if (timeOnly) {
     const [hour = 0, minute = 0] = normalized.split(':').map(Number);
@@ -119,7 +139,8 @@ export function parseDisplay(text: string, timeOnly = false, onDate?: Date | nul
   }
 
   const [datePart = '', timePart] = normalized.split(' ');
-  const [day = 0, month = 0, year = 0] = datePart.split('.').map(Number);
+  const parts = datePart.split(/[.-]/).map(Number);
+  const [day = 0, month = 0, year = 0] = dateFormat === 'YYYY-MM-DD' ? parts.reverse() : parts;
   const [hour = 0, minute = 0] = timePart !== undefined && timePart !== '' ? timePart.split(':').map(Number) : [0, 0];
   if (year < 1 || month < 1 || month > 12 || day < 1 || hour > 23 || minute > 59) return undefined;
   const result = makeDate(year, month - 1, day, hour, minute);
@@ -132,10 +153,18 @@ export function parseDisplay(text: string, timeOnly = false, onDate?: Date | nul
   return roundTrips ? result : undefined;
 }
 
-export function formatDisplay(value: Date, timeOnly = false, dateOnly = false): string {
+export function formatDisplay(
+  value: Date,
+  timeOnly = false,
+  dateOnly = false,
+  dateFormat: DatePickerDateFormat = 'DD.MM.YYYY',
+): string {
   const time = `${pad(value.getHours())}:${pad(value.getMinutes())}`;
   if (timeOnly) return time;
-  const date = `${pad(value.getDate())}.${pad(value.getMonth() + 1)}.${pad(value.getFullYear(), 4)}`;
+  const date =
+    dateFormat === 'YYYY-MM-DD'
+      ? toIsoDay(value)
+      : `${pad(value.getDate())}.${pad(value.getMonth() + 1)}.${pad(value.getFullYear(), 4)}`;
   return dateOnly ? date : `${date} ${time}`;
 }
 

@@ -2,6 +2,10 @@
 
 All notable changes to `@tumaet/ui-react`. The version numbers are independent of `@tumaet/ui-angular`.
 
+## Unreleased
+
+- DatePicker accepts `dateFormat="YYYY-MM-DD"` to show and parse ISO dates. The default stays `DD.MM.YYYY`. `parseDatePickerText` and `formatDatePickerText` take the format as their last argument.
+
 ## 0.2.0 (2026-11-09)
 
 - Splitter follows physical pointer/arrow movement in both text directions, restores persisted sizes without hydration mismatches, and keeps caller refs stable during resizing.

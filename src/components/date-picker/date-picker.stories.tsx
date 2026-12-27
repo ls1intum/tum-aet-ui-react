@@ -48,7 +48,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Date-and-time field with typed input (`DD.MM.YYYY HH:mm`) and a nonmodal calendar popup. Done and Escape return focus to the text field; Tab can leave the popup. `portalContainer` places the popup and time-zone tooltip within a scoped theme. The picker does not expose native submission or reset; controlled values and reset policy belong to the caller. `timeOnly` reduces it to a time, `dateOnly` to a date, `inline` shows the calendar and the time steppers in place. The value is a `Date` in the local time zone, `null` when empty. Invalid text stays in the field without changing the value; `onInputValidityChange` reports it. Give the field a name with a `<label htmlFor>` pointing at `id`, or with `aria-label` / `aria-labelledby`.',
+          'Date-and-time field with typed input (`DD.MM.YYYY HH:mm`) and a nonmodal calendar popup. Done and Escape return focus to the text field; Tab can leave the popup. `portalContainer` places the popup and time-zone tooltip within a scoped theme. The picker does not expose native submission or reset; controlled values and reset policy belong to the caller. `timeOnly` reduces it to a time, `dateOnly` to a date, `dateFormat="YYYY-MM-DD"` shows and accepts ISO dates, `inline` shows the calendar and the time steppers in place. The value is a `Date` in the local time zone, `null` when empty. Invalid text stays in the field without changing the value; `onInputValidityChange` reports it. Give the field a name with a `<label htmlFor>` pointing at `id`, or with `aria-label` / `aria-labelledby`.',
       },
     },
   },
@@ -108,6 +108,18 @@ export const DateOnly: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Open calendar' }));
     const dialog = await screen.findByRole('dialog', { name: 'Choose date' });
     await expect(within(dialog).queryByRole('group', { name: 'Time' })).toBeNull();
+  },
+};
+
+export const IsoFormat: Story = {
+  args: { 'aria-label': 'Start date', dateOnly: true, dateFormat: 'YYYY-MM-DD' },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('combobox', { name: 'Start date' });
+    await expect(field).toHaveValue('2026-06-13');
+    await userEvent.clear(field);
+    await expect(field).toHaveAttribute('placeholder', 'YYYY-MM-DD');
+    await userEvent.type(field, '2026-06-20');
+    await expect(field).toHaveAttribute('aria-invalid', 'false');
   },
 };
 

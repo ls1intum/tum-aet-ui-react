@@ -34,6 +34,7 @@ import {
   startOfDay,
   startOfMonth,
   valuesEqual,
+  type DatePickerDateFormat,
 } from './date-picker-utils';
 import { ClockIcon, GlobeIcon } from './icons';
 import { TimeControls } from './time-controls';
@@ -56,8 +57,10 @@ export interface DatePickerProps extends Omit<
   disabled?: boolean;
   /** Edit `HH:mm` without a calendar. The date of the value is kept, or today is used when empty. */
   timeOnly?: boolean;
-  /** Edit a date (`DD.MM.YYYY`) with no time. The value is kept at the start of the day. */
+  /** Edit a date with no time. The value is kept at the start of the day. */
   dateOnly?: boolean;
+  /** Format of the date part, both shown and typed. Text in the other format is invalid. Defaults to `DD.MM.YYYY`. */
+  dateFormat?: DatePickerDateFormat;
   /** Renders the calendar and time steppers in place, without a text field or popup. */
   inline?: boolean;
   /** Opens the calendar when the field itself is clicked, not only its icon. */
@@ -78,7 +81,7 @@ export interface DatePickerProps extends Omit<
   onInputValidityChange?: (valid: boolean) => void;
   /** Called when the text field loses focus. */
   onBlur?: FocusEventHandler<HTMLInputElement>;
-  /** Replaces the format hint (`DD.MM.YYYY HH:mm`, `DD.MM.YYYY` or `HH:mm`) shown in an empty field. */
+  /** Replaces the format hint shown in an empty field, such as `DD.MM.YYYY HH:mm` or `YYYY-MM-DD`. */
   placeholder?: string;
   /** Ref of the text field, for `focus()`. `ref` points at the root element. */
   inputRef?: Ref<HTMLInputElement>;
@@ -103,6 +106,7 @@ export function DatePicker({
   disabled = false,
   timeOnly = false,
   dateOnly = false,
+  dateFormat = 'DD.MM.YYYY',
   inline = false,
   openOnClick = false,
   startAt,
@@ -127,7 +131,7 @@ export function DatePicker({
   const triggerId = `${id}-trigger`;
   const errorId = `${id}-error`;
   const [value, setValue] = useControllable<Date | null>(valueProp, defaultValue, onValueChange);
-  const valueKey = value ? formatDisplay(value, timeOnly, dateOnly) : '';
+  const valueKey = value ? formatDisplay(value, timeOnly, dateOnly, dateFormat) : '';
 
   // Invalid text stays visible without touching the value. It is keyed by the displayed value, so an equal-but-new Date does not wipe it,
   // while a different value from outside replaces it.
@@ -177,11 +181,16 @@ export function DatePicker({
   let mode: 'date' | 'time' | 'datetime' = 'datetime';
   if (dateOnly) mode = 'date';
   else if (timeOnly) mode = 'time';
-  const placeholderKey = {
-    date: 'tumAetUi.datePicker.datePlaceholder',
-    time: 'tumAetUi.datePicker.timePlaceholder',
-    datetime: 'tumAetUi.datePicker.placeholder',
-  }[mode];
+  // The translated hints describe the default format and there is no key for ISO; `placeholder` replaces the hint.
+  const isoHint = { date: 'YYYY-MM-DD', time: undefined, datetime: 'YYYY-MM-DD HH:mm' }[mode];
+  const translatedHint = translate(
+    {
+      date: 'tumAetUi.datePicker.datePlaceholder',
+      time: 'tumAetUi.datePicker.timePlaceholder',
+      datetime: 'tumAetUi.datePicker.placeholder',
+    }[mode],
+  );
+  const formatHint = (dateFormat === 'YYYY-MM-DD' ? isoHint : undefined) ?? translatedHint;
   const dialogKey = {
     date: 'tumAetUi.datePicker.dateDialog',
     time: 'tumAetUi.datePicker.timeDialog',
@@ -210,7 +219,7 @@ export function DatePicker({
 
   const onInput = (raw: string) => {
     setEditing(true);
-    const parsed = parseDisplay(raw, timeOnly, value, dateOnly);
+    const parsed = parseDisplay(raw, timeOnly, value, dateOnly, dateFormat);
     if (parsed) {
       commit(parsed);
     } else if (!raw.trim()) {
@@ -224,7 +233,7 @@ export function DatePicker({
   const onInputBlur: FocusEventHandler<HTMLInputElement> = (event) => {
     setEditing(false);
     const trimmed = normalizeDisplayText(event.currentTarget.value);
-    if (trimmed && !matchesDisplayFormat(trimmed, timeOnly, dateOnly))
+    if (trimmed && !matchesDisplayFormat(trimmed, timeOnly, dateOnly, dateFormat))
       setDraft({ base: valueKey, text: event.currentTarget.value });
     onBlur?.(event);
   };
@@ -325,7 +334,7 @@ export function DatePicker({
             className="tumaet-ui-date-picker-input"
             value={inputText}
             disabled={disabled}
-            placeholder={placeholder ?? translate(placeholderKey)}
+            placeholder={placeholder ?? formatHint}
             autoComplete="off"
             aria-haspopup="dialog"
             aria-expanded={isOpen}
