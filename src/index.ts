@@ -26,6 +26,7 @@ export * from './components/radio-button';
 export * from './components/search-field';
 export * from './components/select-button';
 export * from './components/select';
+export * from './components/slider';
 export * from './components/splitter';
 export * from './components/table';
 export * from './components/tabs';

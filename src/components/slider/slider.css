@@ -1,0 +1,82 @@
+.tumaet-ui-slider {
+  width: 100%;
+}
+
+.tumaet-ui-slider-control {
+  cursor: pointer;
+  user-select: none;
+
+  /* The browser keeps vertical scrolling, horizontal movement belongs to the thumbs. */
+  touch-action: pan-y;
+
+  display: flex;
+  align-items: center;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--tumaet-ui-spacing) * 2.5);
+}
+
+.tumaet-ui-slider-track {
+  width: 100%;
+  height: calc(var(--tumaet-ui-spacing) * 1.5);
+  border-radius: 9999px;
+  background: var(--tumaet-ui-control-border-color);
+}
+
+.tumaet-ui-slider-indicator {
+  border-radius: 9999px;
+  background: var(--tumaet-ui-primary-color);
+}
+
+.tumaet-ui-slider-thumb {
+  box-sizing: border-box;
+  width: calc(var(--tumaet-ui-spacing) * 5);
+  height: calc(var(--tumaet-ui-spacing) * 5);
+  border: 2px solid var(--tumaet-ui-primary-color);
+  border-radius: 9999px;
+
+  background: var(--tumaet-ui-control-background);
+  box-shadow: var(--tumaet-ui-shadow-sm);
+}
+
+/* A larger area to hit with a finger. */
+.tumaet-ui-slider-thumb::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--tumaet-ui-spacing) * -1.5);
+}
+
+.tumaet-ui-slider-thumb:has(:focus-visible) {
+  outline: 2px solid var(--tumaet-ui-focus-color);
+  outline-offset: 2px;
+}
+
+.tumaet-ui-slider[data-disabled] .tumaet-ui-slider-control {
+  cursor: not-allowed;
+}
+
+.tumaet-ui-slider[data-disabled] .tumaet-ui-slider-indicator {
+  background: var(--tumaet-ui-disabled-color);
+}
+
+.tumaet-ui-slider[data-disabled] .tumaet-ui-slider-thumb {
+  border-color: var(--tumaet-ui-disabled-color);
+  background: var(--tumaet-ui-disabled-background);
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .tumaet-ui-slider-track {
+    border: 1px solid CanvasText;
+  }
+
+  .tumaet-ui-slider-indicator {
+    background: Highlight;
+  }
+
+  .tumaet-ui-slider-thumb {
+    border-color: ButtonText;
+    background: ButtonFace;
+  }
+}
