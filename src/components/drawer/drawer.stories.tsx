@@ -45,7 +45,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Modal panel at an edge of the window, for navigation and filters on small screens. `swipeDirection` is both the edge and the direction that swipes the panel away; `down`, the default, gives a bottom sheet. Name the popup with DrawerTitle or aria-label. DrawerPopup includes the upstream viewport, so put the content directly inside it; the `tumaet-ui-drawer-header`, `-content` and `-footer` classes keep header and footer visible while the content scrolls. Portal accepts container for a scoped theme.',
+          'Modal panel at an edge of the window, for navigation and filters on small screens. `swipeDirection` is both the edge and the direction that swipes the panel away; `down`, the default, gives a bottom sheet. Snap points are not supported. Name the popup with DrawerTitle or aria-label. DrawerPopup includes the upstream viewport, so put the content directly inside it; the `tumaet-ui-drawer-header`, `-content` and `-footer` classes keep header and footer visible while the content scrolls. Portal accepts container for a scoped theme.',
       },
     },
   },

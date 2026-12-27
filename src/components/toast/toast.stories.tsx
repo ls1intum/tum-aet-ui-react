@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Reports the result of an action. Create one manager outside React with `createToastManager()`, render one `Toaster` for it near the root, and call `manager.add({ severity, title, description })` from anywhere, including code that is not a component. All toasts are shown in full, newest first; above `limit` the oldest are hidden. The time pauses while the toasts are hovered or focused. `error` interrupts screen readers through a separate visually hidden alert, and the visible toast stays hidden from them until it is focused, so its text is in the document twice; the other severities wait for a pause. `F6` moves the focus to the toasts. Dismissing a toast does not close a dialog behind it.',
+          'Reports the result of an action. Create one manager outside React with `createToastManager()`, render one `Toaster` for it near the root, and call `manager.add({ severity, title, description })` from anywhere, including code that is not a component. Toasts added before the `Toaster` is rendered wait for it. Text can be selected with the mouse; touch swipes a toast away. All toasts are shown in full, newest first; above `limit` the oldest are hidden. The time pauses while the toasts are hovered or focused. `error` interrupts screen readers through a separate visually hidden alert, and the visible toast stays hidden from them until it is focused, so its text is in the document twice; the other severities wait for a pause. `F6` moves the focus to the toasts. Dismissing a toast does not close a dialog behind it.',
       },
     },
   },

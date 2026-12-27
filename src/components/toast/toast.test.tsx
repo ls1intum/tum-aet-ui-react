@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { StrictMode, useEffect } from 'react';
 import { TumAetUiI18nProvider } from '../../internal/i18n';
 import { expectNoA11yViolations } from '../../test-utils';
 import { createToastManager, Toaster, type ToastManager, type ToastSeverity } from './toast';
@@ -122,6 +123,38 @@ describe('Toaster', () => {
     expect(toast('One')).toHaveAttribute('data-limited');
     expect(toast('Two')).not.toHaveAttribute('data-limited');
     expect(toast('Three')).not.toHaveAttribute('data-limited');
+  });
+
+  it('shows toasts that were added before it was rendered, except closed ones', () => {
+    const onClose = vi.fn<() => void>();
+    const id = toasts.add({ title: 'Closed early', onClose });
+    toasts.add({ id: 'load', title: 'Loading' });
+    toasts.add({ id: 'load', title: 'Not loaded', severity: 'error' });
+    toasts.close(id);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    render(
+      <StrictMode>
+        <Toaster manager={toasts} />
+      </StrictMode>,
+    );
+    expect(toast('Not loaded')).toHaveAttribute('data-severity', 'error');
+    expect(document.querySelectorAll('.tumaet-ui-toast')).toHaveLength(1);
+  });
+
+  it('shows a toast that another component adds while the page starts', () => {
+    function Page() {
+      useEffect(() => {
+        toasts.add({ title: 'Session expired' });
+      }, []);
+      return null;
+    }
+    render(
+      <>
+        <Page />
+        <Toaster manager={toasts} />
+      </>,
+    );
+    expect(toast('Session expired')).toBeInTheDocument();
   });
 
   it('uses a given region name, translated close label and container', () => {

@@ -72,6 +72,11 @@ describe('Slider', () => {
     expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '25');
   });
 
+  it('keeps horizontal touch drags for itself inside a Drawer that is swiped away', () => {
+    const { container } = render(<Slider thumbLabels={['Zoom']} defaultValue={2} />);
+    expect(container.querySelector('.tumaet-ui-slider-control')).toHaveAttribute('data-base-ui-swipe-ignore', 'x');
+  });
+
   it('can be disabled', () => {
     render(<Slider thumbLabels={['Zoom']} defaultValue={2} disabled />);
     expect(screen.getByRole('slider')).toBeDisabled();

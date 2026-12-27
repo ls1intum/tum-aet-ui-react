@@ -37,7 +37,10 @@ function toneOf(words: readonly string[]): number {
   return (hash % TONES) + 1;
 }
 
-/** Picture of a person, or their initials. Without a name and a picture it shows a hidden placeholder icon. */
+/**
+ * Picture of a person, or their initials. Without a name and a picture it shows a placeholder icon.
+ * An avatar without any name is hidden from assistive technology.
+ */
 export function Avatar({
   name = '',
   src,
@@ -45,16 +48,20 @@ export function Avatar({
   decorative = false,
   className,
   'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-hidden': ariaHidden,
   ...rest
 }: AvatarProps) {
   const words = name.split(/\s+/).filter((word) => word !== '');
   const label = ariaLabel ?? words.join(' ');
-  const hidden = decorative || label === '';
+  const named = label !== '' || ariaLabelledBy !== undefined;
+  const hidden = decorative || !named || ariaHidden === true || ariaHidden === 'true';
   return (
     <BaseAvatar.Root
       {...rest}
       role={hidden ? undefined : 'img'}
-      aria-label={hidden ? undefined : label}
+      aria-label={hidden || label === '' ? undefined : label}
+      aria-labelledby={hidden ? undefined : ariaLabelledBy}
       aria-hidden={hidden || undefined}
       data-size={size}
       data-tone={words.length > 0 ? toneOf(words) : undefined}

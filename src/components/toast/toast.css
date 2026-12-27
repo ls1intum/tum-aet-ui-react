@@ -77,6 +77,10 @@
   transform: translateX(100%);
 }
 
+.tumaet-ui-toast[data-ending-style][data-swipe-direction='left'] {
+  transform: translateX(-100%);
+}
+
 .tumaet-ui-toast[data-limited] {
   display: none;
 }

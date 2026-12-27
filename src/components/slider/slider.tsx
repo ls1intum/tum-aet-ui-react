@@ -31,7 +31,8 @@ export function Slider<Value extends number | readonly number[]>({
       largeStep={largeStep}
       className={(state) => cx('tumaet-ui-slider', typeof className === 'function' ? className(state) : className)}
     >
-      <BaseSlider.Control className="tumaet-ui-slider-control">
+      {/* In a Drawer that is swiped away sideways, moving a thumb would otherwise move the drawer as well. */}
+      <BaseSlider.Control className="tumaet-ui-slider-control" data-base-ui-swipe-ignore="x">
         <BaseSlider.Track className="tumaet-ui-slider-track">
           <BaseSlider.Indicator className="tumaet-ui-slider-indicator" />
           {thumbLabels.map((label, index) => (

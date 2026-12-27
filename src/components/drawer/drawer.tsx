@@ -3,7 +3,11 @@ import { cx } from '../../internal/cx';
 import { useTranslate } from '../../internal/i18n';
 import { XIcon } from '../../internal/icons';
 
-export type DrawerProps<Payload = unknown> = BaseDrawer.Root.Props<Payload>;
+/** Snap points are not supported: the drawer is as large as its content and either open or closed. */
+export type DrawerProps<Payload = unknown> = Omit<
+  BaseDrawer.Root.Props<Payload>,
+  'snapPoints' | 'defaultSnapPoint' | 'snapPoint' | 'onSnapPointChange' | 'snapToSequentialPoints'
+>;
 
 /** `swipeDirection` is both the edge the drawer sits at and the direction that swipes it away; the default is `down`. */
 export function Drawer<Payload = unknown>(props: DrawerProps<Payload>) {

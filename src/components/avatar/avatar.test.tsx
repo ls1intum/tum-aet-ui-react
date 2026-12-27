@@ -51,6 +51,18 @@ describe('Avatar', () => {
     expect(screen.getByText('AL').closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
+  it('can be hidden or named with ARIA attributes', () => {
+    const { rerender } = render(<Avatar name="Ada Lovelace" aria-hidden />);
+    expect(screen.queryByRole('img')).toBeNull();
+    rerender(
+      <>
+        <span id="owner">Topic owner</span>
+        <Avatar aria-labelledby="owner" />
+      </>,
+    );
+    expect(screen.getByRole('img', { name: 'Topic owner' })).toBeInTheDocument();
+  });
+
   it('shows a hidden placeholder icon when neither name nor picture is known', () => {
     const { container } = render(<Avatar name="  " />);
     expect(container.querySelector('svg')).toBeInTheDocument();
