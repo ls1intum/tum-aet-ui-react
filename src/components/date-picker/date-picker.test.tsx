@@ -785,3 +785,41 @@ describe('accessibility', () => {
     await expectNoA11yViolations(document.querySelector('main')!);
   });
 });
+
+describe('DatePicker with the ISO date format', () => {
+  it('shows the value and the format hint year first', () => {
+    const { rerender } = render(
+      <DatePicker aria-label="Start" dateFormat="YYYY-MM-DD" value={new Date(2026, 2, 5, 9, 7)} />,
+    );
+    expect(field()).toHaveValue('2026-03-05 09:07');
+    rerender(<DatePicker aria-label="Start" dateFormat="YYYY-MM-DD" dateOnly value={new Date(2026, 2, 5)} />);
+    expect(field()).toHaveValue('2026-03-05');
+    rerender(<DatePicker aria-label="Start" dateFormat="YYYY-MM-DD" dateOnly value={null} />);
+    expect(field()).toHaveAttribute('placeholder', 'YYYY-MM-DD');
+    rerender(<DatePicker aria-label="Start" dateFormat="YYYY-MM-DD" value={null} />);
+    expect(field()).toHaveAttribute('placeholder', 'YYYY-MM-DD HH:mm');
+    rerender(<DatePicker aria-label="Start" dateFormat="YYYY-MM-DD" timeOnly value={null} />);
+    expect(field()).toHaveAttribute('placeholder', 'HH:mm');
+  });
+
+  it('commits typed ISO text and keeps text in the other format as an error', async () => {
+    const onValueChange = vi.fn<(value: Date | null) => void>();
+    render(<DatePicker aria-label="Start" dateFormat="YYYY-MM-DD" dateOnly onValueChange={onValueChange} />);
+    await userEvent.type(field(), '2026-03-05');
+    expect(onValueChange).toHaveBeenLastCalledWith(new Date(2026, 2, 5));
+    await userEvent.tab();
+    expect(field()).toHaveAttribute('aria-invalid', 'false');
+    await userEvent.clear(field());
+    onValueChange.mockClear();
+    await userEvent.type(field(), '05.03.2026');
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(field()).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('writes a day chosen in the calendar in the same format', async () => {
+    render(<DatePicker aria-label="Start" dateFormat="YYYY-MM-DD" dateOnly defaultValue={new Date(2026, 2, 5)} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open calendar' }));
+    await userEvent.click(day('2026-03-17'));
+    expect(field()).toHaveValue('2026-03-17');
+  });
+});
