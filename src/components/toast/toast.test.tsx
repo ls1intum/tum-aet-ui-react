@@ -182,4 +182,25 @@ describe('Toaster', () => {
     });
     await expectNoA11yViolations();
   });
+
+  it.each<ToastSeverity>(['info', 'success', 'warn', 'error'])(
+    'adds no dialog or heading to the page: %s',
+    (severity) => {
+      render(<Toaster manager={toasts} />);
+      act(() => void toasts.add({ severity, title: 'Topic saved', description: 'It is visible now.' }));
+
+      expect(toast('Topic saved')).toBeVisible();
+      for (const role of ['dialog', 'alertdialog', 'heading']) {
+        expect(screen.queryByRole(role)).toBeNull();
+      }
+    },
+  );
+
+  it('names a toast after its title', () => {
+    render(<Toaster manager={toasts} />);
+    act(() => void toasts.add({ severity: 'success', title: 'Topic saved', description: 'It is visible now.' }));
+    const item = within(region()).getByRole('group', { name: 'Topic saved' });
+    expect(item).toHaveAccessibleDescription('It is visible now.');
+    expect(item).not.toHaveAttribute('aria-modal');
+  });
 });

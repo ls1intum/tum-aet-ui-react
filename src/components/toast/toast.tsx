@@ -112,6 +112,9 @@ function ToastList() {
         key={toast.id}
         toast={toast}
         swipeDirection={[outwards, 'up']}
+        // Upstream makes every toast a dialog, but it neither opens over the page nor takes the focus. An error
+        // stays as it is: it is hidden from assistive technology until it has the focus, as an alert announces it.
+        {...(severity !== 'error' && { role: 'group', 'aria-modal': undefined })}
         data-severity={severity}
         className="tumaet-ui-toast"
       >
@@ -126,7 +129,8 @@ function ToastList() {
             {ICONS[severity]}
           </span>
           <div className="tumaet-ui-toast-text">
-            <BaseToast.Title className="tumaet-ui-toast-title" />
+            {/* Upstream renders a heading, which would appear in the outline of the page for a few seconds. */}
+            <BaseToast.Title render={<div />} className="tumaet-ui-toast-title" />
             <BaseToast.Description className="tumaet-ui-toast-description" />
           </div>
           {/* Upstream hides the button until the stack is hovered. These toasts are never stacked, so it always works. */}

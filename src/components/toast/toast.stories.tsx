@@ -50,6 +50,16 @@ export const Default: Story = {
 };
 export const Severities: Story = {
   render: () => <AllSeverities />,
+  parameters: {
+    a11y: {
+      config: {
+        rules: [
+          // An error toast is hidden from assistive technology until it has the focus: an alert has already read it out.
+          { id: 'aria-hidden-focus', selector: '[aria-hidden="true"]:not(.tumaet-ui-toast[data-severity="error"])' },
+        ],
+      },
+    },
+  },
   play: async () => {
     await waitFor(async () => expect(screen.getAllByRole('button', { name: 'Dismiss', hidden: true })).toHaveLength(4));
   },
