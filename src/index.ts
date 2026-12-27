@@ -7,6 +7,7 @@ export * from './components/combobox';
 export * from './components/confirm-dialog';
 export * from './components/date-picker';
 export * from './components/dialog';
+export * from './components/drawer';
 export * from './components/empty-state';
 export * from './components/form-field';
 export * from './components/icon-field';

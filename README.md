@@ -35,7 +35,7 @@ Set `data-theme="dark"` or `.dark` on `<html>` for the dark theme; `.light` or `
 
 ## Components
 
-- **Actions and overlays:** Button, ButtonGroup, Menu, Dialog, ConfirmDialog (`useConfirm`), Popover and Tooltip.
+- **Actions and overlays:** Button, ButtonGroup, Menu, Dialog, ConfirmDialog (`useConfirm`), Drawer, Popover and Tooltip.
 - **Forms:** Input, Textarea, Field, FormField, IconField, InputGroup, InputNumber, SearchField, Checkbox, RadioButton, RadioGroup, ToggleSwitch, SelectButton, Select, Combobox, DatePicker and Calendar.
 - **Data and feedback:** DataTable, Table, SortableColumnHeader, Paginator, List, Tag, Chip, Avatar, Message, ProgressBar, ProgressSpinner, Toast and EmptyState.
 - **Layout:** Card, Panel, Splitter and Tabs.

@@ -12,6 +12,7 @@
 @import url('../components/confirm-dialog/confirm-dialog.css') layer(tumaet-ui.components);
 @import url('../components/date-picker/date-picker.css') layer(tumaet-ui.components);
 @import url('../components/dialog/dialog.css') layer(tumaet-ui.components);
+@import url('../components/drawer/drawer.css') layer(tumaet-ui.components);
 @import url('../components/empty-state/empty-state.css') layer(tumaet-ui.components);
 @import url('../components/form-field/form-field.css') layer(tumaet-ui.components);
 @import url('../components/icon-field/icon-field.css') layer(tumaet-ui.components);
