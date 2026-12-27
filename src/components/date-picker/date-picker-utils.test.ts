@@ -260,3 +260,27 @@ describe('min and max', () => {
     expect(nearestAllowedDay(new Date(2026, 4, 1), new Date(2026, 6, 1), today)).toBe(today);
   });
 });
+
+describe('ISO date format', () => {
+  const iso = 'YYYY-MM-DD';
+
+  it('formats dates and date-times year first and leaves times alone', () => {
+    const value = new Date(2026, 2, 5, 9, 7);
+    expect(formatDisplay(value, false, true, iso)).toBe('2026-03-05');
+    expect(formatDisplay(value, false, false, iso)).toBe('2026-03-05 09:07');
+    expect(formatDisplay(value, true, false, iso)).toBe('09:07');
+    expect(formatDisplay(new Date(new Date(2000, 0, 1).setFullYear(33)), false, true, iso)).toBe('0033-01-01');
+  });
+
+  it('parses what it formats', () => {
+    expect(parseDisplay('2026-03-05', false, null, true, iso)).toEqual(new Date(2026, 2, 5));
+    expect(parseDisplay(' 2026-03-05   09:07 ', false, null, false, iso)).toEqual(new Date(2026, 2, 5, 9, 7));
+  });
+
+  it('rejects impossible dates and the other format', () => {
+    expect(parseDisplay('2026-02-31', false, null, true, iso)).toBeUndefined();
+    expect(parseDisplay('2026-13-01', false, null, true, iso)).toBeUndefined();
+    expect(parseDisplay('05.03.2026', false, null, true, iso)).toBeUndefined();
+    expect(parseDisplay('2026-03-05', false, null, true)).toBeUndefined();
+  });
+});
